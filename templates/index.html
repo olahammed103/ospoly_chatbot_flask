@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>OSPOLY Student Enquiry Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body{font-family: Arial, Helvetica, sans-serif; margin:20px; background:#f7f7f7;}
+      .container{max-width:800px;margin:30px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+      h1.title{font-size:18px;text-align:center;margin:0;}
+      .heading-mid{margin:20px 0;text-align:center;font-weight:700;}
+      form{display:flex;gap:8px; margin-top:16px;}
+      input[type=text]{flex:1;padding:10px;border:1px solid #ccc;border-radius:4px;}
+      button{padding:10px 14px;border:none;background:#0366d6;color:#fff;border-radius:4px;cursor:pointer;}
+      .answer{margin-top:18px;padding:14px;background:#f1f8ff;border-radius:6px;}
+      .admin-link{text-align:right;margin-top:8px;}
+      a{color:#0366d6}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="title">OSPOLY Student Enquiry Chatbot</h1>
+      <div class="heading-mid">
+        <div style="font-size:16px">SAMUEL FOLORUNSHO (23/PT/CTN/2283)</div>
+        <div style="font-size:16px">SAHEED OJO (23/PT/CTN/2507)</div>
+      </div>
+
+      <p>Ask a question about OSPOLY (try: "How do I apply for admission into OSPOLY?")</p>
+
+      <form method="post" action="{{ url_for('index') }}">
+        <input type="text" name="question" placeholder="Type your question..." value="{{ user_q }}">
+        <button type="submit">Ask</button>
+      </form>
+
+      {% if answer %}
+      <div class="answer"><strong>Answer:</strong><div style="margin-top:8px">{{ answer }}</div></div>
+      {% endif %}
+
+      <div class="admin-link"><a href="{{ url_for('admin_login') }}">Admin login</a></div>
+    </div>
+  </body>
+</html>

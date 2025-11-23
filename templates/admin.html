@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Admin - OSPOLY Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body{font-family: Arial, Helvetica, sans-serif;background:#f7f7f7}
+      .box{max-width:1000px;margin:30px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+      a.button{display:inline-block;padding:6px 10px;background:#0366d6;color:#fff;border-radius:4px;text-decoration:none}
+      form.inline{display:inline}
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Admin Panel</h2>
+      <p><a class="button" href="{{ url_for('admin_add') }}">Add Q&A</a> <a href="{{ url_for('admin_logout') }}">Logout</a></p>
+      <table>
+        <thead><tr><th>ID</th><th>Question</th><th>Answer</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r['id'] }}</td>
+            <td>{{ r['question'] }}</td>
+            <td>{{ r['answer'] }}</td>
+            <td>
+              <a class="button" href="{{ url_for('admin_edit', item_id=r['id']) }}">Edit</a>
+              <form class="inline" action="{{ url_for('admin_delete', item_id=r['id']) }}" method="post" onsubmit="return confirm('Delete this item?');">
+                <button style="padding:6px 10px;border-radius:4px;background:#d73a49;color:#fff;border:none;cursor:pointer">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
